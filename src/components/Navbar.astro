@@ -1,0 +1,168 @@
+---
+import { siteConfig } from "../config/site.config";
+import NavLinks from "./NavLinks.astro";
+
+const pages = [
+    {
+        title: "About",
+        page: "/about"
+    },
+    {
+        title: "Portfolio",
+        page: "/portfolio"
+    }
+];
+const primaryPage = {
+    title: "Contact",
+    page: "/contact"
+};
+---
+
+<!-- MARK: - HTML -->
+<header class="glass">
+    <a id="title" href="/"><h2>{siteConfig.business.name}</h2></a>
+
+    <nav>
+        <NavLinks pages={pages} primaryPage={primaryPage} variant="desktop" />
+    </nav>
+
+    <button id="hamburger" aria-label="Open menu">☰</button>
+    <!-- todo: replace menu character with image -->
+</header>
+<nav id="mobile-menu" class="glass concentric">
+    <NavLinks pages={pages} primaryPage={primaryPage} variant="mobile" />
+</nav>
+
+<!-- MARK: - CSS -->
+<style>
+    /* Header layout */
+    header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.5rem var(--page-margin);
+        margin-bottom: 1rem;
+
+        box-sizing: border-box;
+        margin-left: calc(-1 * var(--page-margin));
+        margin-right: calc(-1 * var(--page-margin));
+
+        position: sticky;
+        top: 0;
+
+        z-index: 999;
+    }
+
+    /* Title link */
+    a {
+        text-decoration: none;
+    }
+
+    #title {
+        color: var(--accent);
+        font-family: var(--heading-font);
+        font-weight: var(--body-weight);
+
+        margin-right: 1rem;
+    }
+
+    /* Drop shadow */
+    #title {
+        text-shadow: 0.05rem 0.05rem 0.15rem rgba(0, 0, 0, 0.45);
+    }
+
+    /* Glass background (header + mobile menu) */
+    header.glass,
+    #mobile-menu.glass {
+        background: color-mix(in srgb, var(--accent) 40%, transparent);
+        /* border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent); */
+        border: none;
+
+        transition: background 0.2s;
+    }
+
+    header.glass:hover,
+    #mobile-menu.glass:hover {
+        background: color-mix(in srgb, var(--accent) 45%, transparent);
+    }
+
+    /* Respect "reduce transparency": swap the translucent accent tint for a
+       solid accent/background blend, matching .glass's fallback in global.css. */
+    @media (prefers-reduced-transparency: reduce) {
+        header.glass,
+        #mobile-menu.glass {
+            background: color-mix(
+                in srgb,
+                var(--accent) 30%,
+                var(--background) 70%
+            );
+        }
+
+        header.glass:hover,
+        #mobile-menu.glass:hover {
+            background: color-mix(
+                in srgb,
+                var(--accent) 40%,
+                var(--background) 60%
+            );
+        }
+    }
+
+    /* Hamburger button */
+    #hamburger {
+        display: none;
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: white;
+    }
+
+    /* Mobile menu */
+    #mobile-menu {
+        display: none;
+        padding: 1rem;
+        text-align: center;
+
+        position: fixed;
+        top: 6rem;
+        right: 1rem;
+
+        z-index: 999;
+    }
+
+    #mobile-menu.open {
+        display: block;
+    }
+</style>
+
+<!-- MARK: - JS -->
+<script>
+    const hamburger = document.getElementById("hamburger");
+    const menu = document.getElementById("mobile-menu");
+    const header = document.querySelector("header");
+    const nav = document.querySelector("nav");
+
+    function checkWidth() {
+        if (window.innerWidth > 500) {
+            menu?.classList.remove("open");
+            if (!hamburger || !nav) return;
+            hamburger.style.display = "none";
+            nav.style.display = "flex";
+        } else {
+            if (!hamburger || !nav) return;
+            hamburger.style.display = "block";
+            nav.style.display = "none";
+        }
+    }
+
+    hamburger?.addEventListener("click", () => {
+        const headerBottom = header?.getBoundingClientRect().bottom ?? 0;
+        if (!menu) return;
+        menu.style.top = `${headerBottom + 8}px`;
+        menu.classList.toggle("open");
+    });
+
+    const observer = new ResizeObserver(checkWidth);
+    observer.observe(document.body);
+</script>

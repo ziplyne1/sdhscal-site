@@ -1,0 +1,66 @@
+---
+interface Props {
+    pages: { title: string; page: string }[];
+    primaryPage: { title: string; page: string };
+    variant?: "desktop" | "mobile";
+}
+const { pages, primaryPage, variant = "desktop" } = Astro.props;
+---
+
+<ul class:list={{ mobile: variant === "mobile" }}>
+    {
+        pages.map(({ title, page }) => (
+            <li>
+                <a href={page}>{title}</a>
+            </li>
+        ))
+    }
+    <li>
+        <a
+            class:list={["concentric", "primary", `primary-${variant}`]}
+            href={primaryPage.page}
+        >
+            {primaryPage.title}
+        </a>
+    </li>
+</ul>
+
+<style>
+    a,
+    a:visited {
+        color: var(--heading-font);
+        font-weight: bold;
+    }
+
+    a {
+        text-decoration: none;
+    }
+    a:hover {
+        text-decoration: underline;
+    }
+
+    ul {
+        list-style: none;
+        display: flex;
+        gap: 1rem;
+        margin: 0;
+        padding: 0;
+    }
+
+    ul.mobile {
+        flex-direction: column;
+    }
+
+    .primary {
+        background: var(--accent);
+        color: white;
+    }
+
+    .primary-desktop {
+        padding: 10px;
+    }
+
+    .primary-mobile {
+        padding: 6px;
+    }
+</style>
