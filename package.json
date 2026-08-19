@@ -14,7 +14,7 @@
   "dependencies": {
     "@astrojs/markdoc": "^2.0.3",
     "@astrojs/react": "^6.0.1",
-    "@astrojs/vercel": "^11.0.3",
+    "@astrojs/vercel": "^8.0.4",
     "@fontsource/inter": "^5.2.8",
     "@fontsource/maple-mono": "^5.2.6",
     "@keystatic/astro": "^5.2.0",
